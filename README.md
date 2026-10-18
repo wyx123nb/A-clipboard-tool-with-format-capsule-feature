@@ -8,15 +8,17 @@
 
 需要 **macOS 14 或更高版本**。
 
+从 [GitHub Releases](https://github.com/wyx123nb/A-clipboard-tool-with-format-capsule-feature/releases/latest) 下载通用版安装包，支持 Apple Silicon 与 Intel Mac。
+
 如果你已经拿到了构建好的软件：
 
-1. 解压 `FormatCapsule-macOS.zip`，或在项目的 `dist` 文件夹中找到 `格式胶囊.app`。
+1. 解压下载的 `FormatCapsule-v1.0.0-macOS-universal.zip`（本机构建为 `FormatCapsule-macOS.zip`），或在项目的 `dist` 文件夹中找到 `格式胶囊.app`。
 2. 建议先把 `格式胶囊.app` 拖入 Mac 的“应用程序”文件夹，再双击打开。
 3. 打开后会显示主窗口，屏幕顶部菜单栏也会出现一个胶囊图标。
 
 **关闭主窗口不会退出软件。** 想重新打开窗口，点击菜单栏胶囊图标 → **显示主窗口**；彻底退出请选择 **退出格式胶囊**。
 
-当前构建脚本生成的是本机架构版本。在 Apple Silicon Mac 上构建的应用用于 Apple Silicon；Intel Mac 用户可以在自己的机器上从源码构建。当前应用采用本地签名，尚未做 Developer ID 签名和公证。
+Release 提供包含 arm64 与 x86_64 的通用版本。当前应用采用 ad-hoc 本地签名，尚未做 Developer ID 签名和 Apple 公证。首次打开若被 macOS 阻止，确认下载来源与校验值后，可到“系统设置 → 隐私与安全性 → 仍要打开”允许运行，参见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 只有源码、还没有 `.app`？请看文末的[从源码构建](#10-从源码构建)。
 
@@ -213,12 +215,21 @@
 zsh scripts/build-app.sh
 ```
 
+构建与 Release 相同的通用版本：
+
+```sh
+zsh scripts/build-app.sh --universal
+```
+
 构建结果：
 
 ```text
 dist/格式胶囊.app
 dist/FormatCapsule-macOS.zip
+dist/SHA256SUMS.txt
 ```
+
+使用 `--universal` 时，ZIP 名称为 `FormatCapsule-v1.0.0-macOS-universal.zip`。在 `dist` 目录运行 `shasum -a 256 -c SHA256SUMS.txt` 可以验证安装包。
 
 用 Xcode 打开 `Package.swift` 可以浏览和开发代码。日常使用建议运行打包后的 `.app`，便于系统识别权限和登录项。
 
